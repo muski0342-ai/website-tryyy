@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLORA | Fashion & Lifestyle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+header {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000a;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover { color: #a17c56; }
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    height: 650px;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.05)),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85')
+    center 35%/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content { max-width: 550px; }
+
+.hero small {
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #fff;
+    color: #222;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+    border: 1px solid white;
+}
+
+.btn:hover {
+    background: #a17c56;
+    color: white;
+    border-color: #a17c56;
+}
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #888;
+    font-size: 13px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.category {
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.category:hover img { transform: scale(1.07); }
+
+.category-content {
+    position: absolute;
+    bottom: 30px;
+    left: 25px;
+    color: white;
+}
+
+.category-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.category-content a {
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product {
+    overflow: hidden;
+}
+
+.product:hover img { transform: scale(1.04); }
+
+.product h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 14px;
+}
+
+.product p {
+    font-size: 13px;
+    color: #a17c56;
+    margin-top: 7px;
+}
+
+.product button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.product button:hover { background: #a17c56; }
+
+.banner {
+    min-height: 400px;
+    background:
+    linear-gradient(#0005,#0005),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.newsletter {
+    background: #f7f4f0;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.newsletter input {
+    padding: 15px;
+    width: 280px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.newsletter button {
+    padding: 16px 25px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    padding: 55px 7% 25px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer a {
+    color: white;
+    margin: 15px;
+    display: inline-block;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+@media(max-width: 900px) {
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .categories { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+    header { padding: 0 5%; }
+    .menu-btn { display: block; }
+    nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+    }
+    nav.active { display: flex; }
+    .hero { height: 550px; }
+    .categories { grid-template-columns: 1fr; }
+    .category { height: 400px; }
+    .products { gap: 15px; }
+    .product img { height: 240px; }
+    .section { padding: 60px 5%; }
+    .section-title h2 { font-size: 32px; }
+    .banner h2 { font-size: 36px; }
+    .newsletter input { width: 100%; margin-bottom: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ÉLORA</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home">HOME</a>
+        <a href="#collections">COLLECTIONS</a>
+        <a href="#products">SHOP</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>New Season Collection 2026</small>
+        <h1>Fashion That Defines You.</h1>
+        <p>Discover timeless elegance, modern designs and effortless style. Express your personality with every outfit.</p>
+        <a href="#products" class="btn">SHOP NOW</a>
+    </div>
+</section>
+
+<section class="section" id="collections">
+    <div class="section-title">
+        <h2>Explore Our Collections</h2>
+        <p>Discover styles made for every moment.</p>
+    </div>
+
+    <div class="categories">
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Women's fashion">
+            <div class="category-content">
+                <h3>Women</h3>
+                <a href="#products">EXPLORE COLLECTION →</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Men's fashion">
+            <div class="category-content">
+                <h3>Men</h3>
+                <a href="#products">EXPLORE COLLECTION →</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="Fashion accessories">
+            <div class="category-content">
+                <h3>Trending</h3>
+                <a href="#products">EXPLORE COLLECTION →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="section-title">
+        <h2>New Arrivals</h2>
+        <p>Our latest styles, carefully selected for you.</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Elegant dress">
+            <h3>Elegant Summer Dress</h3>
+            <p>Rs. 4,500</p>
+            <button onclick="orderProduct('Elegant Summer Dress')">ORDER NOW</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="Fashion jacket">
+            <h3>Classic Fashion Jacket</h3>
+            <p>Rs. 5,200</p>
+            <button onclick="orderProduct('Classic Fashion Jacket')">ORDER NOW</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Casual outfit">
+            <h3>Casual Style Outfit</h3>
+            <p>Rs. 3,800</p>
+            <button onclick="orderProduct('Casual Style Outfit')">ORDER NOW</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="Premium fashion">
+            <h3>Premium Fashion Wear</h3>
+            <p>Rs. 4,900</p>
+            <button onclick="orderProduct('Premium Fashion Wear')">ORDER NOW</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="banner" id="about">
+    <div>
+        <h2>Style Is Your Identity</h2>
+        <p>Wear confidence. Wear elegance. Wear ÉLORA.</p>
+        <br>
+        <a href="#products" class="btn">DISCOVER MORE</a>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Join Our Fashion Community</h2>
+    <p>Get updates about new arrivals and exclusive offers.</p>
+    <br>
+    <form onsubmit="subscribe(event)">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">SUBSCRIBE</button>
+    </form>
+</section>
+
+<footer id="contact">
+    <h2>ÉLORA</h2>
+    <p>Fashion | Elegance | Lifestyle</p>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#products">Shop</a>
+        <a href="https://instagram.com/" target="_blank">Instagram</a>
+    </div>
+    <p>Contact: yourbrand@email.com</p>
+    <br>
+    <p>© 2026 ÉLORA. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+function orderProduct(product) {
+    const phone = "923001234567"; // Replace with your WhatsApp number
+    const message = "Hello! I want to order: " + product;
+    window.open(
+        "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+function subscribe(event) {
+    event.preventDefault();
+    alert("Thank you for subscribing!");
+}
+</script>
+
+</body>
+</html>
